@@ -1,0 +1,5 @@
+username,prenom,nom,departement,role,groupes,ssh_key
+Bad User,Test,Erreur,informatique,admin,,
+tinconnu,Test,Inconnu,marketing,employe,,
+troleko,Test,Role,rh,directeur,,
+tcle,Test,Cle,rh,employe,,cle-bidon

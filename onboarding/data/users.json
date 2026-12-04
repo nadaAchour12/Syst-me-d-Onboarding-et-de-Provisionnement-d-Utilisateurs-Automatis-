@@ -1,0 +1,30 @@
+{
+  "utilisateurs": [
+    {
+      "username": "ychaabane",
+      "prenom": "Yassine",
+      "nom": "Chaabane",
+      "departement": "finance",
+      "role": "employe",
+      "groupes": [],
+      "ssh_key": ""
+    },
+    {
+      "username": "lmansour",
+      "prenom": "Lina",
+      "nom": "Mansour",
+      "departement": "informatique",
+      "role": "developpeur",
+      "groupes": [
+        "projet_web"
+      ],
+      "ssh_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF0Rs2MuTKzf5tjAzzcZFv+livM7LzR1lXl5zhUCanML mtrabelsi@poste"
+    },
+    {
+      "prenom": "Omar",
+      "nom": "Zouari",
+      "departement": "rh",
+      "role": "stagiaire"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+username,prenom,nom,departement,role,groupes,ssh_key
+asalhi,Amine,Salhi,informatique,admin,,ssh_keys/asalhi.pub
+mtrabelsi,Mariem,Trabelsi,informatique,developpeur,projet_web,ssh_keys/mtrabelsi.pub
+sbenali,Sami,Ben Ali,rh,support,,ssh_keys/sbenali.pub
+,Ines,Gharbi,finance,employe,,
+kjlassi,Karim,Jlassi,direction,employe,,
+nhamdi,Nour,Hamdi,informatique,stagiaire,projet_web,

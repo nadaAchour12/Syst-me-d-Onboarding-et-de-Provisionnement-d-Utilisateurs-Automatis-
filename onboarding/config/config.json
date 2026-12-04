@@ -1,0 +1,63 @@
+{
+  "home_base": "/home",
+  "quota_fs": "/home",
+  "shared_base": "/srv/partage",
+  "backup_dir": "/var/backups/onboarding",
+  "credentials_file": "/root/onboarding_credentials.csv",
+  "log_file": "/var/log/onboarding.log",
+  "default_shell": "/bin/bash",
+  "password_length": 14,
+
+  "departements": {
+    "informatique": { "quota_groupe": { "soft": "5G",   "hard": "6G"   } },
+    "rh":           { "quota_groupe": { "soft": "2G",   "hard": "2500M" } },
+    "finance":      { "quota_groupe": { "soft": "2G",   "hard": "2500M" } },
+    "direction":    { "quota_groupe": { "soft": "1G",   "hard": "1500M" } }
+  },
+
+  "acl_lecture_globale": ["direction"],
+
+  "roles": {
+    "admin": {
+      "description": "Administrateur systeme (droits sudo restreints, pas de root complet)",
+      "quota": { "soft": "2G", "hard": "2500M" },
+      "sudo": [
+        "/usr/bin/systemctl restart *",
+        "/usr/bin/systemctl status *",
+        "/usr/bin/journalctl *",
+        "/usr/bin/apt update",
+        "/usr/bin/apt upgrade",
+        "/usr/sbin/repquota *"
+      ]
+    },
+    "developpeur": {
+      "description": "Developpeur : peut gerer le serveur web uniquement",
+      "quota": { "soft": "1G", "hard": "1200M" },
+      "sudo": [
+        "/usr/bin/systemctl restart apache2",
+        "/usr/bin/systemctl reload apache2",
+        "/usr/bin/systemctl status apache2",
+        "/usr/bin/tail -f /var/log/apache2/*"
+      ]
+    },
+    "support": {
+      "description": "Support : peut reinitialiser les mots de passe (sauf root)",
+      "quota": { "soft": "500M", "hard": "600M" },
+      "sudo": [
+        "/usr/bin/passwd [a-z]*",
+        "!/usr/bin/passwd root",
+        "/usr/bin/chage -l *"
+      ]
+    },
+    "employe": {
+      "description": "Employe standard : aucun droit sudo",
+      "quota": { "soft": "500M", "hard": "600M" },
+      "sudo": []
+    },
+    "stagiaire": {
+      "description": "Stagiaire : quota reduit, aucun droit sudo",
+      "quota": { "soft": "200M", "hard": "250M" },
+      "sudo": []
+    }
+  }
+}
